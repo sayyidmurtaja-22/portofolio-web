@@ -1,0 +1,108 @@
+url: ${PORTFOLIO_URL}
+name: Project screenshot galleries
+env:
+  PORTFOLIO_URL: http://127.0.0.1:4173
+---
+- launchApp
+- tapOn:
+    css: "#site-language"
+- pressKey: Home
+- pressKey: Enter
+- openLink: ${PORTFOLIO_URL}/#projects
+- waitForAnimationToEnd
+- tapOn:
+    css: "button[aria-label='View screenshots: Intelligent Academic']"
+- assertVisible:
+    css: "dialog[open]"
+- assertVisible: Chatbot home
+- tapOn: Next screenshot
+- assertVisible: Academic chat
+- tapOn: Next screenshot
+- assertVisible: Transcript request form
+- waitForAnimationToEnd
+- takeScreenshot: gallery-intelligent-academic
+- pressKey: Escape
+- assertNotVisible:
+    css: "dialog[open]"
+- tapOn:
+    css: "button[aria-label='View screenshots: Real-Time AI']"
+- assertVisible:
+    css: "dialog[open]"
+- assertVisible: Detection home and history
+- tapOn: Next screenshot
+- assertVisible: Model settings
+- tapOn: Next screenshot
+- assertVisible: Image scanning
+- tapOn: Next screenshot
+- assertVisible: Detection and counting results
+- waitForAnimationToEnd
+- takeScreenshot: gallery-real-time-ai
+- tapOn: Close screenshots
+- assertNotVisible:
+    css: "dialog[open]"
+- tapOn:
+    css: "button[aria-label='View screenshots: Desa Wisata']"
+- assertVisible:
+    css: "dialog[open]"
+- assertVisible: Panembangan home
+- tapOn: Next screenshot
+- assertVisible: Tourism destinations
+- tapOn: Next screenshot
+- assertVisible: Village profile
+- tapOn: Next screenshot
+- assertVisible: Attraction details and map
+- waitForAnimationToEnd
+- takeScreenshot: gallery-desa-wisata
+- tapOn: Close screenshots
+- assertNotVisible:
+    css: "dialog[open]"
+- tapOn:
+    css: "button[aria-label='View screenshots: Biosfer Saintek']"
+- assertVisible:
+    css: "dialog[open]"
+- assertVisible: Biosfer home
+- tapOn: Next screenshot
+- assertVisible: Services and solutions
+- tapOn: Next screenshot
+- assertVisible: Company history
+- waitForAnimationToEnd
+- takeScreenshot: gallery-biosfer-saintek
+- tapOn: Close screenshots
+- assertNotVisible:
+    css: "dialog[open]"
+- tapOn:
+    css: "button[aria-label='View screenshots: Kesatria LMS']"
+- assertVisible:
+    css: "dialog[open]"
+- assertVisible: Kesatria Academy public home
+- tapOn: Next screenshot
+- assertVisible: Public bootcamp program
+- waitForAnimationToEnd
+- takeScreenshot: gallery-kesatria-lms
+- tapOn: Close screenshots
+- assertNotVisible:
+    css: "dialog[open]"
+- tapOn:
+    css: "button[aria-label='View screenshots: Personal Portfolio']"
+- assertVisible:
+    css: "dialog[open]"
+- assertVisible: Previous portfolio design
+- tapOn: Next screenshot
+- assertVisible: Previous CV preview design
+- waitForAnimationToEnd
+- takeScreenshot: gallery-personal-portfolio
+- tapOn: Close screenshots
+- assertNotVisible:
+    css: "dialog[open]"
+- tapOn:
+    css: "button[aria-label='View screenshots: 3D WebGIS']"
+- assertVisible:
+    css: "dialog[open]"
+- assertVisible: 3D map and building controls
+- tapOn: Next screenshot
+- assertVisible: Illustrative flood scenario controls
+- waitForAnimationToEnd
+- takeScreenshot: gallery-3d-webgis
+- tapOn: Close screenshots
+- assertNotVisible:
+    css: "dialog[open]"

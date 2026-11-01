@@ -1,0 +1,56 @@
+url: ${PORTFOLIO_URL}
+name: Website language switch
+env:
+  PORTFOLIO_URL: http://127.0.0.1:4173
+---
+- launchApp
+- assertVisible:
+    css: "#site-language"
+- tapOn:
+    css: "#site-language"
+- pressKey: Home
+- pressKey: Enter
+- assertVisible: View my projects
+- tapOn:
+    css: "#site-language"
+- pressKey: End
+- pressKey: Enter
+- assertVisible: Lihat proyek saya
+- assertVisible:
+    css: "html[lang='id']"
+- openLink: ${PORTFOLIO_URL}/#skills
+- waitForAnimationToEnd
+- assertVisible: Penerapan skill
+- assertVisible: Baca kode pencarian di GitHub
+- takeScreenshot: skills-indonesian
+- openLink: ${PORTFOLIO_URL}/#experience
+- waitForAnimationToEnd
+- assertVisible: Juni 2026 - Oktober 2026
+- assertNotVisible: "IPK: 3,38/4,00"
+- assertVisible: Mengelola tracker pengujian Excel 12 kolom yang mencakup 21 test case terstruktur untuk UC-KEP-013, beserta dokumen bukti pengujian Word dengan tangkapan layar.
+- openLink: ${PORTFOLIO_URL}/#experience
+- waitForAnimationToEnd
+- assertVisible: 'Mengembangkan dan memelihara layanan backend NestJS serta skema PostgreSQL, mencakup logika voucher promosi, pembuatan invoice, alur pembayaran, dan kontrol akses berbasis peran \(RBAC\)\.'
+- takeScreenshot: experience-indonesian
+- openLink: ${PORTFOLIO_URL}/#ai-workflow
+- waitForAnimationToEnd
+- assertVisible:
+    css: "#skills + #ai-workflow"
+- assertVisible: AI dalam proses kerja saya
+- assertVisible: Membuat sambil memahami
+- takeScreenshot: ai-workflow-indonesian
+- openLink: ${PORTFOLIO_URL}/?language-persistence-check
+- assertVisible: Lihat proyek saya
+- tapOn:
+    css: "#site-language"
+- pressKey: Home
+- pressKey: Enter
+- assertVisible: View my projects
+- assertVisible:
+    css: "html[lang='en']"
+- takeScreenshot: home-english
+- openLink: ${PORTFOLIO_URL}/#ai-workflow
+- waitForAnimationToEnd
+- assertVisible: AI in my workflow
+- assertVisible: Build and understand
+- takeScreenshot: ai-workflow-english

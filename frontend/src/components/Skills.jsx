@@ -1,136 +1,53 @@
+import { useLanguage } from '../LanguageContext';
 import React from 'react';
-import { motion } from 'framer-motion';
 
-const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons';
+const GITHUB = 'https://github.com/sayyidmurtaja-22';
 
-const SKILL_COLUMNS = [
-  {
-    id: 'left',
-    groups: [
-      {
-        title: 'Fullstack Web',
-        items: [
-          { name: 'React', icon: `${DEVICON}/react/react-original.svg` },
-          { name: 'Next.js', icon: `${DEVICON}/nextjs/nextjs-original.svg`, invert: true },
-          { name: 'NestJS', icon: `${DEVICON}/nestjs/nestjs-original.svg` },
-          { name: 'PostgreSQL', icon: `${DEVICON}/postgresql/postgresql-original.svg` },
-          { name: 'Handlebars', icon: `${DEVICON}/handlebars/handlebars-original.svg` },
-          { name: 'MySQL', icon: `${DEVICON}/mysql/mysql-original.svg` },
-        ],
-        note: 'My daily stack for products & APIs',
-      },
-      {
-        title: 'CMS & Client Sites',
-        items: [
-          { name: 'WordPress', icon: `${DEVICON}/wordpress/wordpress-original.svg` },
-          { name: 'Elementor' },
-          { name: 'Landing Pages' },
-          { name: 'SEO' },
-          { name: 'Speed' },
-        ],
-        note: 'Easy-to-manage client websites',
-      },
-    ],
-  },
-  {
-    id: 'right',
-    groups: [
-      {
-        title: 'AI, Mobile & Backend',
-        items: [
-          { name: 'Python', icon: `${DEVICON}/python/python-original.svg` },
-          { name: 'Flask', icon: `${DEVICON}/flask/flask-original.svg`, invert: true },
-          { name: 'Flutter', icon: `${DEVICON}/flutter/flutter-original.svg` },
-          { name: 'TensorFlow Lite', icon: `${DEVICON}/tensorflow/tensorflow-original.svg` },
-          { name: 'Laravel', icon: `${DEVICON}/laravel/laravel-original.svg` },
-        ],
-        note: 'AI features, mobile apps & APIs',
-      },
-      {
-        title: 'Web Foundations',
-        items: [
-          { name: 'HTML', icon: `${DEVICON}/html5/html5-original.svg` },
-          { name: 'CSS', icon: `${DEVICON}/css3/css3-original.svg` },
-          { name: 'JavaScript', icon: `${DEVICON}/javascript/javascript-original.svg` },
-          { name: 'Tailwind', icon: `${DEVICON}/tailwindcss/tailwindcss-original.svg` },
-          { name: 'Maps API' },
-          { name: 'cPanel' },
-        ],
-        note: 'Clean, responsive interfaces',
-      },
-    ],
-  },
-];
-
-const SOFT_SKILLS_LINE = 'Beyond code — Problem Solving · Teamwork · Communication · Fast Learning · Time Management';
-
-const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.07 } } };
-const rise = { hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } } };
-
-function TechPill({ name, icon, invert }) {
+export default function Skills() {
+  const { t } = useLanguage();
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-surface border border-line px-3 py-1.5 font-mono text-[12px] text-muted">
-      {icon && <img src={icon} alt="" className={`h-4 w-4 object-contain shrink-0${invert ? ' invert' : ''}`} loading="lazy" />}
-      {name}
-    </span>
-  );
-}
-
-function SkillCard({ title, items, note }) {
-  return (
-    <motion.div
-      variants={rise}
-      whileHover={{ y: -4 }}
-      transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-      className="rounded-[12px] bg-[#0F0F0F] border border-line p-5 sm:p-6"
-    >
-      <h3 className="text-[15px] font-bold text-ink tracking-tight">{title}</h3>
-      <div className="mt-3 flex flex-wrap gap-2">
-        {items.map((t) => (
-          <TechPill key={t.name} name={t.name} icon={t.icon} invert={t.invert} />
-        ))}
-      </div>
-      <p className="mt-3 text-[12.5px] leading-5 text-caption">{note}</p>
-    </motion.div>
-  );
-}
-
-function SoftSkillsBar() {
-  return (
-    <motion.div initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="mt-4 rounded-[12px] bg-[#0A0A0A] border border-line px-5 py-4">
-      <p className="font-mono text-[12px] leading-6 text-muted text-center">{SOFT_SKILLS_LINE}</p>
-    </motion.div>
-  );
-}
-
-const Skills = () => {
-  return (
-    <section id="skills" className="py-12 sm:py-16 lg:py-20 bg-surface border-y border-line overflow-hidden">
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">
-        <motion.div initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.55 }} className="mx-auto max-w-2xl text-center">
-          <div className="flex items-center justify-center gap-4">
-            <span className="h-px w-10 bg-accent/60" aria-hidden="true" />
-            <p className="font-mono text-[11px] tracking-[0.22em] text-accent uppercase">— Skills</p>
-            <span className="h-px w-10 bg-accent/60" aria-hidden="true" />
+    <section id="skills" className="skills-section section-space">
+      <div className="section-shell">
+        <div className="section-heading"><div><p className="section-label">{t("Skills in practice")}</p><h2>{t("How I use code")}<br /><em>{t("in real projects.")}</em></h2></div><p>{t("A closer look at what I built, how the code works, and the tools I used along the way.")}</p></div>
+        <article className="skill-entry">
+          <div><h3>{t("JavaScript & React")}</h3><p className="skill-project">{t("Marine Tech research catalog")}</p></div>
+          <div>
+            <p className="skill-summary">{t("I built a search that checks the title, author, and tags, then combines the results with a category filter.")}</p>
+            <p>{t("React state holds the search text and selected category. I use")} <code>{t("filter()")}</code> {t("to choose matching records,")} <code>{t("includes()")}</code> {t("to match text, and")} <code>{t("some()")}</code> {t("to check tags. The results are sorted from newest to oldest. If nothing matches, the page shows an empty result message.")}</p>
+            <p>{t("In the admin form, I use")} <code>{t("map()")}</code> {t("to update an entry without changing the original array. The linked public version saves its data in the browser with")} <code>{t("localStorage")}</code>.</p>
+            <a className="text-link" href={GITHUB + '/marinetech/blob/main/src/pages/ResearchPage.js'} target="_blank" rel="noreferrer">{t("Read the search code on GitHub")}</a>
           </div>
-          <h2 className="mt-4 font-head text-[30px] sm:text-[38px] font-bold tracking-[-0.02em] text-ink">Skills & Expertise</h2>
-          <p className="mt-3 text-[15px] leading-7 text-muted">Technologies I use to design, build and ship products.</p>
-        </motion.div>
-
-        <motion.div variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-40px' }} className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
-          {SKILL_COLUMNS.map((col) => (
-            <div key={col.id} className="grid gap-4 content-start">
-              {col.groups.map((g) => (
-                <SkillCard key={g.title} title={g.title} items={g.items} note={g.note} />
-              ))}
-            </div>
-          ))}
-        </motion.div>
-
-        <SoftSkillsBar />
+        </article>
+        <article className="skill-entry">
+          <div><h3>{t("TypeScript & SQL")}</h3><p className="skill-project">{t("Automatic Weather Station dashboard")}</p></div>
+          <div>
+            <p className="skill-summary">{t("I turn weather station records into summaries that the app can display and export.")}</p>
+            <p>{t("The data function takes a location, start date, end date, and interval. It checks the dates before running a query through Prisma. In SQL,")} <code>{t("AVG()")}</code> {t("calculates an average,")} <code>{t("MIN()")}</code> {t("and")} <code>{t("MAX()")}</code> {t("find the lowest and highest values, and")} <code>{t("SUM()")}</code> {t("adds up rainfall.")}</p>
+            <p>{t("I then map the query results into the shape the app needs.")} <code>{t("Number()")}</code> {t("converts numeric values, while missing readings stay")} <code>{t("null")}</code>{t(". TypeScript describes the inputs and outputs so they are easier to work with.")}</p>
+            <a className="text-link" href={GITHUB + '/Monitoring-Website/blob/main/app/ExportData/GetDataExport.ts'} target="_blank" rel="noreferrer">{t("Read the data query on GitHub")}</a>
+          </div>
+        </article>
+        <article className="skill-entry">
+          <div><h3>{t("Python & Flask")}</h3><p className="skill-project">{t("Intelligent Academic Assistant")}</p></div>
+          <div><p className="skill-summary">{t("I built a chatbot that finds information in university documents before writing an answer.")}</p><p>{t("The project uses LlamaIndex to retrieve context, HuggingFace embeddings to represent document content, and Groq to generate responses. Flask handles the web app, while Flask-SocketIO supports live chat. It also includes request forms for transcripts and student status letters.")}</p><a className="text-link" href="#project-rag">{t("See the chatbot project")}</a></div>
+        </article>
+        <article className="skill-entry">
+          <div><h3>{t("Dart & Flutter")}</h3><p className="skill-project">{t("AI Object Detection")}</p></div>
+          <div><p className="skill-summary">{t("I connected a device camera to a TensorFlow Lite model to detect and count objects.")}</p><p>{t("I used Flutter for the camera screen, model settings, and detection results. Provider manages the app state so the screen can update when results change. The model runs on the device. This project is a mobile app.")}</p><a className="text-link" href="#project-detect">{t("See the object detection app")}</a></div>
+        </article>
+        <article className="skill-entry">
+          <div><h3>{t("JavaScript & GeoJSON")}</h3><p className="skill-project">{t("3D WebGIS")}</p></div>
+          <div><p className="skill-summary">{t("I display buildings on a 3D map with search, map layers, and distance measurement.")}</p><p>{t("GeoJSON holds the map data, which JavaScript reads and displays. HTML and CSS controls connect user choices to the map. The project also includes flood scenarios for visual exploration. They are illustrations, not flood predictions.")}</p><a className="text-link" href="#project-webgis-3d">{t("See the 3D WebGIS project")}</a></div>
+        </article>
+        <article className="skill-entry">
+          <div><h3>{t("NestJS & PostgreSQL")}</h3><p className="skill-project">{t("Kesatria LMS")}</p></div>
+          <div><p className="skill-summary">{t("I developed backend services for vouchers, invoices, payments, and role-based access.")}</p><p>{t("I worked with PostgreSQL schemas and built server-rendered pages using Handlebars and Tailwind CSS. The interfaces covered student, mentor, and superadmin roles, including transaction history and language support.")}</p><a className="text-link" href="#project-kesatria-lms">{t("See the LMS project")}</a></div>
+        </article>
+        <article className="skill-entry">
+          <div><h3>{t("Manual QA & SIT/UAT")}</h3><p className="skill-project">{t("ASABRI YANDU NextGen")}</p></div>
+          <div><p className="skill-summary">{t("I turned functional specifications into positive and negative test scenarios, then recorded the results.")}</p><p>{t("I tested registration, document uploads, and approval submissions, and prepared bulk-import data for valid records, duplicate IDs, invalid formats, empty files, and file-size limits. I maintained a 12-column Excel tracker with 21 test cases for UC-KEP-013 and screenshot evidence in Word.")}</p><a className="text-link" href="#experience">{t("Read about my work experience")}</a></div>
+        </article>
       </div>
     </section>
   );
-};
-
-export default Skills;
+}

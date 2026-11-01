@@ -1,5 +1,25 @@
 # Resume Proyek — TjProfile / sayyimurtaja Personal Portfolio
 
+## Status terkini — 1 November 2026
+
+- CV terlampir mengoreksi catatan historis: magang Wiratek Solusi Asia berlangsung Juni–Oktober 2026 dan sudah selesai.
+- Konten EN/ID diselaraskan pada Hero, About, Experience, Skills, Projects, `profile.js`, dan `translations.js`: rincian Kesatria, tracker QA 12 kolom / 21 test case UC-KEP-013, IPK 3,38/4,00, prestasi futsal, asisten praktikum tiga kelas, dan kemampuan bahasa.
+- PDF Inggris situs identik dengan lampiran; PDF Indonesia sudah mencakup pembaruan yang sama. Kedua PDF masing-masing dua halaman. Empat PNG pratinjau lama diganti dengan render 150 DPI dari PDF saat ini; pemeriksaan piksel lulus.
+- Build produksi lulus. Flow Sokudo `profile-content` lulus 58 langkah; `portfolio-language` lulus 44 langkah setelah perbaikan pencocokan teks dan navigasi anchor. Bukti dan batas pemeriksaan tercatat dalam `REDESIGN_VERIFICATION.md`.
+- Desain putih, urutan About → CV → Contact, 11 proyek, dan sembilan sertifikat tetap dipertahankan. Belum di-deploy. Claude-mem tidak tersedia; catatan disimpan di dokumen proyek dan memori Sokudo.
+
+
+## Status terkini — 14 Oktober 2026
+
+- Konfirmasi pengguna menggantikan tanggal dan status pada catatan historis di bawah: magang Wiratek Solusi Asia berlangsung sejak Juni 2026 dan masih berjalan. Penugasan QA YANDU NextGen ASABRI melalui Wiratek.
+- Konten saat ini memuat 11 proyek, termasuk Task Management, serta 12 sertifikat yang dipisahkan menjadi pelatihan, asisten akademik dan kepanitiaan. Nama perusahaan: Biosfer Saintek.
+- CV final Indonesia dan Inggris masing-masing tiga halaman; seluruh proyek sudah tergabung. Sumber final berada di `E:/Kerja/cv/Final`, dengan salinan untuk situs di `frontend/public/CV_Final_Muhammad_Sayyid_Murtaja_ID.pdf` dan `frontend/public/CV_Final_Muhammad_Sayyid_Murtaja_EN.pdf`.
+- Data pengalaman dan sertifikat: `frontend/src/data/profile.js`. Proyek: `frontend/src/components/Projects.jsx`. Pilihan bahasa dan pratinjau CV: `frontend/src/components/Resume.jsx`.
+- Verifikasi: build Vite berhasil; render statis memuat 11 proyek dan 12 tautan sertifikat; seluruh berkas sertifikat dan kedua PDF berhasil diakses melalui server lokal. Interaksi browser belum diuji: runner E2E dan LSP Sokudo menolak lokasi proyek di luar workspace aktif `E:/Sokudo`. Alur E2E tervalidasi tersimpan di `e2e/profile-content.yaml`.
+- Perubahan lokal yang telah ada di Skills.jsx dipertahankan. Belum dilakukan deployment.
+
+Catatan berikut adalah riwayat pengembangan; status magang, placeholder, tautan CV lama, dan jumlah proyek di dalamnya sudah digantikan oleh informasi di atas.
+
 > Dibuat untuk **Muhammad Sayyid Murtaja — Fullstack Developer Intern**
 > Stack: React + Vite + Tailwind CSS (frontend) + NestJS (backend)
 

@@ -1,81 +1,46 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { useLanguage } from '../LanguageContext';
+import React, { useState } from 'react';
 
-const CONTACT_ROWS = [
-  { k: 'Email', v: 'sayyid.tw@gmail.com', href: 'mailto:sayyid.tw@gmail.com' },
-  { k: 'Phone', v: '0882-0034-31868', href: 'tel:+62882003431868' },
-  { k: 'LinkedIn', v: 'linkedin.com/in/sayyidmurtaja', href: 'https://www.linkedin.com/in/sayyidmurtaja' },
-  { k: 'Web', v: 'murtaja-portofolio.vercel.app', href: 'https://murtaja-portofolio.vercel.app/' },
-  { k: 'Loc', v: 'Tangerang, ID · Remote' },
-];
+const CVS = {
+  ID: { label: 'Bahasa Indonesia', file: '/CV_Final_Muhammad_Sayyid_Murtaja_ID.pdf' },
+  EN: { label: 'English', file: '/CV_Final_Muhammad_Sayyid_Murtaja_EN.pdf' },
+};
 
-function CvDocMock() {
+export default function Resume() {
+  const { t } = useLanguage();
+  const [language, setLanguage] = useState('EN');
+  const [page, setPage] = useState(1);
+  const cv = CVS[language];
   return (
-    <div className="rounded-[10px] bg-white border border-line overflow-hidden">
-      <div className="flex items-center justify-between px-4 py-2.5 border-b border-line">
-        <p className="text-[12px] font-medium text-ink">● Resume.pdf — Preview</p>
-        <span className="font-mono text-[10px] tracking-[0.08em] uppercase text-caption border border-line rounded-md px-2 py-0.5">PDF · 2 pages</span>
-      </div>
-      <div className="h-[480px] sm:h-[560px] bg-white">
-        <iframe src="/resume.pdf#view=FitH" title="CV Preview" className="w-full h-full bg-white" loading="lazy" />
-      </div>
-      <div className="flex items-center justify-between px-4 py-2.5 border-t border-line">
-        <p className="font-mono text-[10px] text-caption">Page 1 / 2 · Updated Jun 2026</p>
-        <a href="/resume.pdf" download className="rounded-md bg-accent text-[#0F0F0F] px-3 py-1.5 text-[11px] font-semibold hover:brightness-110 transition-all">
-          Download ⤓
-        </a>
-      </div>
-    </div>
-  );
-}
-
-const Resume = () => {
-  return (
-    <section id="resume" className="py-[72px] lg:py-[80px] bg-surface border-y border-line">
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-4 items-stretch">
-          <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.55 }} className="rounded-[14px] bg-[#0F0F0F] border border-line p-7">
-            <p className="font-mono text-[11px] tracking-[0.22em] uppercase text-accent">Curriculum Vitae</p>
-            <h2 className="mt-3 font-head text-[32px] font-bold tracking-tight text-ink">My Resume</h2>
-            <p className="mt-2 text-[14px] leading-6 text-muted">Preview my resume below or download the full PDF version.</p>
-            <div className="mt-5 flex flex-col sm:flex-row gap-3">
-              <a href="/resume.pdf" target="_blank" rel="noreferrer" className="inline-flex h-11 px-7 rounded-lg bg-accent text-[#0F0F0F] text-sm font-semibold items-center justify-center hover:brightness-110 transition-all">
-                View PDF <span className="ml-1.5" aria-hidden="true">↗</span>
-              </a>
-              <a href="/resume.pdf" download className="inline-flex h-11 px-7 rounded-lg bg-card border border-line text-ink text-sm font-medium items-center justify-center hover:border-accent transition-colors">
-                Download CV
-              </a>
-            </div>
-            <div className="mt-6">
-              <CvDocMock />
-            </div>
-          </motion.div>
-
-          <motion.div id="contact" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.55, delay: 0.08 }} className="rounded-[14px] bg-accent p-7 flex flex-col scroll-mt-20">
-            <p className="font-mono text-[11px] tracking-[0.22em] uppercase text-[#0F0F0F]/70">Contact</p>
-            <h2 className="mt-3 font-head text-[30px] sm:text-[36px] font-bold tracking-tight text-[#0F0F0F] leading-[1.05]">Let&apos;s Work Together</h2>
-            <div className="mt-6 space-y-0 border-t border-[#0F0F0F]/15 flex-1">
-              {CONTACT_ROWS.map((row) => (
-                <div key={row.k} className="flex items-baseline justify-between gap-4 py-3 border-b border-[#0F0F0F]/15">
-                  <span className="font-mono text-[11px] tracking-[0.12em] uppercase text-[#0F0F0F]/60 shrink-0">{row.k}</span>
-                  {row.href ? (
-                    <a href={row.href} target={row.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="text-[13px] font-semibold text-[#0F0F0F] text-right truncate hover:underline">
-                      {row.v}
-                    </a>
-                  ) : (
-                    <span className="text-[13px] font-semibold text-[#0F0F0F] text-right">{row.v}</span>
-                  )}
-                </div>
-              ))}
-            </div>
-            <a href="mailto:sayyid.tw@gmail.com" className="mt-6 inline-flex items-center justify-center h-12 w-full rounded-[10px] bg-[#0F0F0F] text-accent text-sm font-semibold hover:brightness-150 transition-all">
-              Send Message <span className="ml-2" aria-hidden="true">→</span>
-            </a>
-          </motion.div>
+    <section id="resume" className="resume-section">
+      <div className="section-shell resume-layout">
+        <div className="resume-copy">
+          <p className="section-label">{t("Curriculum vitae")}</p>
+          <h2>{t("My experience,")}<br /><em>{t("in one document.")}</em></h2>
+          <p>{t("My education, work experience, and projects. Read the preview here or download the full CV in English or Bahasa Indonesia.")}</p>
+          <label htmlFor="cv-language">{t("CV language")}</label>
+          <select id="cv-language" value={language} onChange={(event) => { setLanguage(event.target.value); setPage(1); }}>
+            <option value="EN">{t("English")}</option><option value="ID">{t("Bahasa Indonesia")}</option>
+          </select>
+          <div className="action-row">
+            <a href={cv.file} download className="button button-primary">{t('Download')} {t(cv.label)} CV</a>
+            <a href={cv.file} target="_blank" rel="noreferrer" className="text-link">{t('Open')} {t(cv.label)} PDF</a>
+          </div>
+          <p className="small-note">{t("PDF · 2 pages · Updated 1 November 2026")}</p>
+        </div>
+        <div className="cv-preview">
+          <div className="cv-preview-heading"><span>{t("CV preview")}</span><span>{t(cv.label)}</span></div>
+          <a href={cv.file} target="_blank" rel="noreferrer" aria-label={t('Open') + ' ' + t(cv.label) + ' PDF'} className="cv-page-link">
+            <img src={'/cv-preview/' + language.toLowerCase() + '-' + page + '.png'} alt={t(cv.label) + ' ' + t('CV preview') + ', ' + t('page') + ' ' + page} width="744" height="1053" loading="lazy" />
+          </a>
+          <div className="cv-page-controls">
+            <button type="button" onClick={() => setPage(page - 1)} disabled={page === 1} aria-label={t('Previous CV page')}>{t("Previous")}</button>
+            <span aria-live="polite">{page} / 2</span>
+            <button type="button" onClick={() => setPage(page + 1)} disabled={page === 2} aria-label={t('Next CV page')}>{t("Next")}</button>
+          </div>
+          <p className="small-note">{t("Click the preview to read the full-size PDF.")}</p>
         </div>
       </div>
     </section>
   );
-};
-
-export default Resume;
+}

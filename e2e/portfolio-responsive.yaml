@@ -1,0 +1,41 @@
+url: ${PORTFOLIO_URL}
+name: Portfolio navigation on narrow screens
+env:
+  PORTFOLIO_URL: http://127.0.0.1:4173
+---
+- launchApp
+- tapOn:
+    css: "#site-language"
+- pressKey: Home
+- pressKey: Enter
+- assertVisible: View my projects
+- waitForAnimationToEnd
+- takeScreenshot: portfolio-home-light
+- tapOn:
+    css: "button[aria-controls='mobile-navigation']"
+- assertVisible:
+    css: "#mobile-navigation"
+- pressKey: Escape
+- assertVisible:
+    css: "button[aria-controls='mobile-navigation'][aria-expanded='false']"
+- tapOn:
+    css: "button[aria-controls='mobile-navigation']"
+- tapOn:
+    css: "#mobile-navigation a[href='#projects']"
+- assertVisible:
+    css: "button[aria-controls='mobile-navigation'][aria-expanded='false']"
+- assertVisible: Marine Tech Corporate Profile & Research Hub
+- waitForAnimationToEnd
+- takeScreenshot: portfolio-projects-light
+- tapOn:
+    css: "button[aria-controls='mobile-navigation']"
+- tapOn:
+    css: "#mobile-navigation a[href='#resume']"
+- assertVisible: CV language
+- tapOn:
+    css: "button[aria-controls='mobile-navigation']"
+- tapOn:
+    css: "#mobile-navigation a[href='#contact']"
+- assertVisible: sayyid.tw@gmail.com
+- waitForAnimationToEnd
+- takeScreenshot: portfolio-contact-light

@@ -1,0 +1,77 @@
+url: ${PORTFOLIO_URL}
+name: Portfolio content and CV
+env:
+  PORTFOLIO_URL: http://127.0.0.1:4173
+---
+- launchApp
+- tapOn:
+    css: "#site-language"
+- pressKey: Home
+- pressKey: Enter
+- assertVisible: View my projects
+- assertVisible:
+    css: "#about + #resume + #contact"
+- openLink: ${PORTFOLIO_URL}/#resume
+- waitForAnimationToEnd
+- assertVisible: CV language
+- assertVisible: Open English PDF
+- assertVisible:
+    css: "#resume a[download][href='/CV_Final_Muhammad_Sayyid_Murtaja_EN.pdf']"
+- assertVisible:
+    css: "img[alt='English CV preview, page 1']"
+- assertVisible:
+    css: "button[aria-label='Previous CV page'][disabled]"
+- tapOn: Next CV page
+- assertVisible:
+    css: "img[alt='English CV preview, page 2']"
+- assertVisible:
+    css: "button[aria-label='Next CV page'][disabled]"
+- tapOn: Previous CV page
+- assertVisible:
+    css: "img[alt='English CV preview, page 1']"
+- tapOn: Next CV page
+- tapOn:
+    css: "#cv-language"
+- pressKey: End
+- pressKey: Enter
+- assertVisible: Open Bahasa Indonesia PDF
+- assertVisible:
+    css: "img[alt='Bahasa Indonesia CV preview, page 1']"
+- assertVisible:
+    css: "#resume a[download][href='/CV_Final_Muhammad_Sayyid_Murtaja_ID.pdf']"
+- tapOn: Next CV page
+- assertVisible:
+    css: "img[alt='Bahasa Indonesia CV preview, page 2']"
+- assertVisible:
+    css: "button[aria-label='Next CV page'][disabled]"
+- waitForAnimationToEnd
+- takeScreenshot: cv-light
+- openLink: ${PORTFOLIO_URL}/#contact
+- waitForAnimationToEnd
+- assertVisible: sayyid.tw@gmail.com
+- assertVisible: sayyidmurtaja-22
+- takeScreenshot: contact-light
+- openLink: ${PORTFOLIO_URL}/#skills
+- waitForAnimationToEnd
+- assertVisible: JavaScript & React
+- assertVisible: TypeScript & SQL
+- assertVisible: NestJS & PostgreSQL
+- assertVisible: Manual QA & SIT/UAT
+- assertVisible:
+    css: "#skills a[href='https://github.com/sayyidmurtaja-22/marinetech/blob/main/src/pages/ResearchPage.js']"
+- takeScreenshot: skills-light
+- openLink: ${PORTFOLIO_URL}/#experience
+- waitForAnimationToEnd
+- assertVisible: June 2026 - October 2026
+- assertVisible: "Manual QA: ASABRI YANDU NextGen"
+- assertVisible: Maintained a 12-column Excel test tracker covering 21 structured test cases for UC-KEP-013, alongside Word test evidence reports with screenshots.
+- assertNotVisible: "GPA: 3.38/4.00"
+- assertVisible: 3rd place, Unsoed Rector’s Cup 2024, futsal.
+- assertVisible: Marine Remote Sensing laboratory teaching assistant for Classes A, B, and C.
+- openLink: ${PORTFOLIO_URL}/#certificates
+- waitForAnimationToEnd
+- assertVisible: 9 certificates from training and teaching assistance. You can open each original document below.
+- assertNotVisible: Pemilihan Duta FPIK Unsoed 2024
+- assertNotVisible: School Of Leadership Organization
+- assertNotVisible: Diesnatalis FPIK
+- takeScreenshot: certificates-light
