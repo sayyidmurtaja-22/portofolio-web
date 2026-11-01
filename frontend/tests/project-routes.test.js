@@ -39,7 +39,10 @@ test('every direct project route renders its own bilingual content and home anch
     const html = render(`/projects/${project.id}`, language);
     assert.ok(html.includes(`data-project="${project.id}"`), project.id);
     assert.ok(html.includes(`<h1>${escape(project.fullTitle)}</h1>`), project.id);
-    for (const text of [project.desc, ...project.features, project.contribution, project.limitations]) {
+    const details = project.overview
+      ? [project.overview, ...project.implementation, ...project.workflow, ...project.technologies]
+      : project.features;
+    for (const text of [project.desc, ...details, project.contribution, project.limitations]) {
       assert.ok(html.includes(escape(language === 'id' ? INDONESIAN[text] : text)), `${project.id}: ${text}`);
     }
     assert.ok(html.includes(`href="/#project-${project.id}"`), project.id);
@@ -62,12 +65,38 @@ test('unknown project and route show a translated recovery link', () => {
 
 test('gallery controls remain separate from detail links and missing screenshots are explained', () => {
   const home = render('/');
-  assert.equal((home.match(/aria-label="View screenshots:/g) || []).length, 7);
+  assert.equal((home.match(/aria-label="View screenshots:/g) || []).length, 6);
   for (const project of PROJECTS) {
     const html = render(`/projects/${project.id}`);
     if (project.image || project.screenshots) assert.ok(html.includes('class="project-detail-section project-detail-screenshots"'));
     else assert.ok(html.includes('Screenshots are not available for this project yet.'));
     if (project.url) assert.ok(html.includes(`href="${escape(project.url)}" target="_blank"`));
     if (project.repo) assert.ok(html.includes(`href="${escape(project.repo)}" target="_blank"`));
+  }
+});
+
+test('enriched routes render six ordered sections while five legacy routes keep their fallback', () => {
+  for (const project of PROJECTS) for (const language of ['en', 'id']) {
+    const html = render(`/projects/${project.id}`, language);
+    const headings = project.overview
+      ? ['Project overview', 'Personal contribution', 'Technical implementation', 'Workflow', 'Technologies and their roles', 'Status and documentation', 'Screenshots']
+      : ['What it does', 'Contribution', 'Technology', 'Scope and limitations', 'Screenshots'];
+    assert.deepEqual([...html.matchAll(/<h2>(.*?)<\/h2>/g)].map(match => match[1]),
+      headings.map(text => language === 'id' ? INDONESIAN[text] : text), project.id);
+  }
+});
+
+test('Platform E-Learning retains its route without images or a gallery in either language', () => {
+  for (const language of ['en', 'id']) {
+    const html = render('/projects/kesatria-lms', language);
+    assert.ok(html.includes('<h1>Platform E-Learning</h1>'));
+    assert.ok(!html.includes('<img'));
+    const screenshots = html.match(/<section class="project-detail-section project-detail-screenshots">(.*?)<\/section>/)[1];
+    assert.ok(!screenshots.includes('<button'));
+    assert.doesNotMatch(html, /kesatria-(home|program)|voucher|invoice|superadmin/i);
+    const home = render('/', language);
+    assert.ok(home.includes('href="/projects/kesatria-lms">Platform E-Learning</a>'));
+    assert.doesNotMatch(home, /kesatria-(home|program)|voucher|invoice|superadmin/i);
+    assert.ok(home.includes('href="/CV_Final_Muhammad_Sayyid_Murtaja_EN.pdf"'));
   }
 });

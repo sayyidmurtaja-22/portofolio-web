@@ -9,7 +9,7 @@ export default function Experience() {
       <div className="section-heading"><div><p className="section-label">{t("Experience & education")}</p><h2>{t("Where I’ve worked")}<br /><em>{t("and learned.")}</em></h2></div></div>
       {EXPERIENCE.map((job) => (
         <article key={job.company} className="experience-entry">
-          <div><h3>{job.company}</h3><p className="job-role">{t(job.role)}</p><p className="job-period">{t(job.period)}</p></div>
+          <div><h3>{t(job.company)}</h3><p className="job-role">{t(job.role)}</p><p className="job-period">{t(job.period)}</p></div>
           <div>{job.assignments.map((assignment) => (
             <div key={assignment.title} className="job-assignment"><h4>{t(assignment.title)}</h4><ul>{assignment.points.map((point) => <li key={point}>{t(point)}</li>)}</ul></div>
           ))}</div>

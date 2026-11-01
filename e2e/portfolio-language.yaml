@@ -30,7 +30,7 @@ env:
 - assertVisible: Mengelola tracker pengujian Excel 12 kolom yang mencakup 21 test case terstruktur untuk UC-KEP-013, beserta dokumen bukti pengujian Word dengan tangkapan layar.
 - openLink: ${PORTFOLIO_URL}/#experience
 - waitForAnimationToEnd
-- assertVisible: 'Mengembangkan dan memelihara layanan backend NestJS serta skema PostgreSQL, mencakup logika voucher promosi, pembuatan invoice, alur pembayaran, dan kontrol akses berbasis peran \(RBAC\)\.'
+- assertVisible: Saya berkontribusi pada antarmuka web serta integrasi frontend dan backend sebagai bagian dari tim.
 - takeScreenshot: experience-indonesian
 - openLink: ${PORTFOLIO_URL}/#ai-workflow
 - waitForAnimationToEnd

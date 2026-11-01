@@ -1,10 +1,10 @@
 export const EXPERIENCE = [
   {
-    company: 'Wiratek Solusi Asia', period: 'June 2026 - October 2026', role: 'Junior Developer Intern',
+    company: 'Software development team', period: 'June 2026 - October 2026', role: 'Junior Developer Intern',
     assignments: [
-      { title: 'Kesatria LMS development', points: [
-        'Developed and maintained NestJS backend services and PostgreSQL schemas, covering promotional voucher logic, invoice generation, payment workflows, and role-based access control (RBAC).',
-        'Engineered responsive server-rendered interfaces (Handlebars, Tailwind CSS) across 3 roles (student dashboard, mentor, and superadmin), featuring transaction history and multi-language support (i18n).',
+      { title: 'Platform E-Learning', points: [
+        'I contributed web UI and frontend/backend integration as part of a team.',
+        'My contribution included form validation, error handling and bug fixes, with Git used to combine changes with the team.',
       ] },
       { title: 'Manual QA: ASABRI YANDU NextGen', points: [
         'Analyzed functional specifications and prepared positive and negative SIT/UAT scenarios for participant records, data updates, services, and reference modules.',

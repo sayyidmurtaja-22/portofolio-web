@@ -29,19 +29,19 @@ export default function Skills() {
         </article>
         <article className="skill-entry">
           <div><h3>{t("Python & Flask")}</h3><p className="skill-project">{t("Intelligent Academic Assistant")}</p></div>
-          <div><p className="skill-summary">{t("I built a chatbot that finds information in university documents before writing an answer.")}</p><p>{t("The project uses LlamaIndex to retrieve context, HuggingFace embeddings to represent document content, and Groq to generate responses. Flask handles the web app, while Flask-SocketIO supports live chat. It also includes request forms for transcripts and student status letters.")}</p><a className="text-link" href="#project-rag">{t("See the chatbot project")}</a></div>
+          <div><p className="skill-summary">{t("The academic assistant retrieves document context before streaming an answer through Flask.")}</p><p>{t("The project uses LlamaIndex to retrieve context, HuggingFace embeddings to represent document content, and Groq to generate responses. Flask handles the web app, while Flask-SocketIO supports live chat. It also includes request forms for transcripts and student status letters.")}</p><a className="text-link" href="#project-rag">{t("See the chatbot project")}</a></div>
         </article>
         <article className="skill-entry">
           <div><h3>{t("Dart & Flutter")}</h3><p className="skill-project">{t("AI Object Detection")}</p></div>
-          <div><p className="skill-summary">{t("I connected a device camera to a TensorFlow Lite model to detect and count objects.")}</p><p>{t("I used Flutter for the camera screen, model settings, and detection results. Provider manages the app state so the screen can update when results change. The model runs on the device. This project is a mobile app.")}</p><a className="text-link" href="#project-detect">{t("See the object detection app")}</a></div>
+          <div><p className="skill-summary">{t("The Flutter app runs a local TensorFlow Lite model to detect and count gurame.")}</p><p>{t("The integration covers camera or image input, letterbox preprocessing, detection filtering and result overlays. Settings and result history are stored locally; model training is not claimed.")}</p><a className="text-link" href="#project-detect">{t("See the object detection app")}</a></div>
         </article>
         <article className="skill-entry">
           <div><h3>{t("JavaScript & GeoJSON")}</h3><p className="skill-project">{t("3D WebGIS")}</p></div>
           <div><p className="skill-summary">{t("I display buildings on a 3D map with search, map layers, and distance measurement.")}</p><p>{t("GeoJSON holds the map data, which JavaScript reads and displays. HTML and CSS controls connect user choices to the map. The project also includes flood scenarios for visual exploration. They are illustrations, not flood predictions.")}</p><a className="text-link" href="#project-webgis-3d">{t("See the 3D WebGIS project")}</a></div>
         </article>
         <article className="skill-entry">
-          <div><h3>{t("NestJS & PostgreSQL")}</h3><p className="skill-project">{t("Kesatria LMS")}</p></div>
-          <div><p className="skill-summary">{t("I developed backend services for vouchers, invoices, payments, and role-based access.")}</p><p>{t("I worked with PostgreSQL schemas and built server-rendered pages using Handlebars and Tailwind CSS. The interfaces covered student, mentor, and superadmin roles, including transaction history and language support.")}</p><a className="text-link" href="#project-kesatria-lms">{t("See the LMS project")}</a></div>
+          <div><h3>{t("NestJS & PostgreSQL")}</h3><p className="skill-project">Platform E-Learning</p></div>
+          <div><p className="skill-summary">{t("I contributed web UI and frontend/backend integration as part of a team.")}</p><p>{t("My contribution included form validation, error handling and bug fixes, with Git used to combine changes with the team.")}</p><a className="text-link" href="#project-kesatria-lms">{t("See the E-Learning project")}</a></div>
         </article>
         <article className="skill-entry">
           <div><h3>{t("Manual QA & SIT/UAT")}</h3><p className="skill-project">{t("ASABRI YANDU NextGen")}</p></div>

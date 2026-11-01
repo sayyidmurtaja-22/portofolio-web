@@ -34,7 +34,30 @@ export default function ProjectDetail() {
           {project.repo && <a href={project.repo} target="_blank" rel="noreferrer" className="text-link">{t('View code')}</a>}
         </div>
       </header>
-      <section className="project-detail-section">
+      {project.overview ? <>
+        <section className="project-detail-section">
+          <h2>{t('Project overview')}</h2>
+          <p>{t(project.overview)}</p>
+        </section>
+        <section className="project-detail-section">
+          <h2>{t('Personal contribution')}</h2>
+          <p>{t(project.contribution)}</p>
+        </section>
+        {[
+          ['Technical implementation', project.implementation],
+          ['Workflow', project.workflow],
+          ['Technologies and their roles', project.technologies],
+        ].map(([heading, items]) => (
+          <section key={heading} className="project-detail-section">
+            <h2>{t(heading)}</h2>
+            <ul>{items.map((item) => <li key={item}>{t(item)}</li>)}</ul>
+          </section>
+        ))}
+        <section className="project-detail-section">
+          <h2>{t('Status and documentation')}</h2>
+          <p>{t(project.limitations)}</p>
+        </section>
+      </> : <><section className="project-detail-section">
         <h2>{t('What it does')}</h2>
         <ul>{project.features.map((feature) => <li key={feature}>{t(feature)}</li>)}</ul>
       </section>
@@ -49,7 +72,7 @@ export default function ProjectDetail() {
       <section className="project-detail-section">
         <h2>{t(project.status ? 'Progress and limitations' : 'Scope and limitations')}</h2>
         <p>{t(project.limitations)}</p>
-      </section>
+      </section></>}
       <section className="project-detail-section project-detail-screenshots">
         <h2>{t('Screenshots')}</h2>
         {screenshots.length ? <div>

@@ -25,7 +25,7 @@ env:
 - assertNotVisible:
     css: "dialog[open]"
 - tapOn:
-    css: "button[aria-label='View screenshots: Real-Time AI']"
+    css: "button[aria-label='View screenshots: AI Object Detection']"
 - assertVisible:
     css: "dialog[open]"
 - assertVisible: Detection home and history
@@ -70,18 +70,8 @@ env:
 - tapOn: Close screenshots
 - assertNotVisible:
     css: "dialog[open]"
-- tapOn:
-    css: "button[aria-label='View screenshots: Kesatria LMS']"
-- assertVisible:
-    css: "dialog[open]"
-- assertVisible: Kesatria Academy public home
-- tapOn: Next screenshot
-- assertVisible: Public bootcamp program
-- waitForAnimationToEnd
-- takeScreenshot: gallery-kesatria-lms
-- tapOn: Close screenshots
 - assertNotVisible:
-    css: "dialog[open]"
+    css: "#project-kesatria-lms img, #project-kesatria-lms button"
 - tapOn:
     css: "button[aria-label='View screenshots: Personal Portfolio']"
 - assertVisible:

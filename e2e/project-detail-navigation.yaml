@@ -16,8 +16,13 @@ env:
 - assertVisible:
     css: "html[lang='id']"
 - assertVisible: Dalam Pengembangan
-- assertVisible: Progres dan batasan
-- assertVisible: Chat AI menggunakan template berbasis kata kunci
+- assertVisible: Gambaran proyek
+- assertVisible: Kontribusi pribadi
+- assertVisible: Implementasi teknis
+- assertVisible: Alur kerja
+- assertVisible: Teknologi beserta kegunaannya
+- assertVisible: Status dan dokumentasi
+- assertVisible: Chat menggunakan template berbasis kata kunci
 - takeScreenshot: deskpulse-detail-indonesian
 - openLink: ${PORTFOLIO_URL}/projects/deskpulse?reload
 - assertVisible: Dalam Pengembangan

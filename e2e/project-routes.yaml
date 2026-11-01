@@ -56,7 +56,11 @@ env:
     css: "#project-kesatria-lms .project-actions a[href='/projects/kesatria-lms']"
 - assertVisible:
     css: "article[data-project='kesatria-lms'] h1:focus"
-- assertVisible: Kesatria LMS
+- assertVisible: Platform E-Learning
+- assertNotVisible:
+    css: "article[data-project='kesatria-lms'] img"
+- assertNotVisible:
+    css: ".project-detail-screenshots button"
 - openLink: ${PORTFOLIO_URL}/#project-task-management
 - tapOn:
     css: "#project-task-management .project-actions a[href='/projects/task-management']"
@@ -89,7 +93,14 @@ env:
 - assertVisible:
     css: "article[data-project='deskpulse'] h1:focus"
 - assertVisible: On Development
-- assertVisible: Progress and limitations
+- assertVisible: Project overview
+- assertVisible: Personal contribution
+- assertVisible: Technical implementation
+- assertVisible: Workflow
+- assertVisible: Technologies and their roles
+- assertVisible: Status and documentation
+- assertVisible: keyword-based templates
+- assertVisible: fixed example detections
 - takeScreenshot: deskpulse-detail-english
 - openLink: ${PORTFOLIO_URL}/projects/deskpulse
 - assertVisible:
