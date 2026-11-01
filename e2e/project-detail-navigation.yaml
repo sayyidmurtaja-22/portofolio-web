@@ -1,0 +1,76 @@
+url: ${PORTFOLIO_URL}/projects/deskpulse
+name: Project languages and navigation
+env:
+  PORTFOLIO_URL: http://127.0.0.1:4187
+---
+- launchApp
+- tapOn:
+    css: "#site-language"
+- pressKey: Home
+- pressKey: Enter
+- assertVisible: On Development
+- tapOn:
+    css: "#site-language"
+- pressKey: End
+- pressKey: Enter
+- assertVisible:
+    css: "html[lang='id']"
+- assertVisible: Dalam Pengembangan
+- assertVisible: Progres dan batasan
+- assertVisible: Chat AI menggunakan template berbasis kata kunci
+- takeScreenshot: deskpulse-detail-indonesian
+- openLink: ${PORTFOLIO_URL}/projects/deskpulse?reload
+- assertVisible: Dalam Pengembangan
+- tapOn:
+    css: ".project-back"
+- assertVisible:
+    css: "#project-deskpulse:focus"
+- assertVisible: Dalam Pengembangan
+- assertVisible:
+    css: "#project-deskpulse .project-actions a[href='/projects/deskpulse']"
+- tapOn:
+    css: "#project-deskpulse .project-actions a[href='/projects/deskpulse']"
+- tapOn:
+    css: ".wordmark"
+- assertVisible:
+    css: "#home:focus"
+- openLink: ${PORTFOLIO_URL}/projects/not-a-project
+- assertVisible: Proyek tidak ditemukan
+- tapOn:
+    css: "main a[href='/#projects']"
+- assertVisible:
+    css: "#projects:focus"
+- openLink: ${PORTFOLIO_URL}/projects/biosfer
+- tapOn:
+    css: "#site-language"
+- pressKey: Home
+- pressKey: Enter
+- tapOn:
+    css: ".project-detail-screenshots button"
+- assertVisible:
+    css: "dialog[open]"
+- assertVisible: Biosfer home
+- tapOn: Next screenshot
+- assertVisible: Services and solutions
+- pressKey: Escape
+- assertNotVisible:
+    css: "dialog[open]"
+- assertVisible:
+    css: ".project-detail-screenshots button:focus"
+- takeScreenshot: biosfer-detail
+- tapOn:
+    css: ".site-footer a[href='/#home']"
+- assertVisible: View my projects
+- openLink: ${PORTFOLIO_URL}/projects/deskpulse
+- tapOn:
+    css: "button[aria-controls='mobile-navigation']"
+- tapOn:
+    css: "#mobile-navigation a[href='/#resume']"
+- assertVisible: CV language
+- assertVisible:
+    css: "#resume:focus"
+- assertVisible:
+    css: "button[aria-controls='mobile-navigation'][aria-expanded='false']"
+- openLink: ${PORTFOLIO_URL}/projects/not-a-project
+- assertVisible: Project not found
+- takeScreenshot: unknown-project

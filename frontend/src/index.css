@@ -146,6 +146,24 @@
   .certificate-row a { color: var(--accent); }
   .site-footer { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 28px; border-top: 1px solid var(--line); font-size: .75rem; color: var(--muted); }
   .project-gallery::backdrop { background: rgb(38 41 35 / 70%); }
+  .project-item h3 a:hover { color: var(--accent); }
+  .project-item .project-status, .project-detail .project-status { color: var(--accent); font-weight: 600; margin-block: 12px; }
+  .project-detail { max-width: 960px; overflow-wrap: anywhere; }
+  .project-back { margin-bottom: 32px; }
+  .project-detail h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.12; letter-spacing: -.04em; max-width: 850px; }
+  .project-detail-summary { margin-top: 24px; max-width: 760px; font-size: 1.05rem; color: var(--muted); }
+  .project-detail-intro { margin-bottom: 40px; }
+  .project-detail-section { display: grid; gap: 16px; border-top: 1px solid var(--line); padding-block: 28px; }
+  .project-detail-section h2 { font-size: 1.25rem; letter-spacing: -.02em; }
+  .project-detail-section p, .project-detail-section ul { color: var(--muted); }
+  .project-detail-section ul { list-style: disc; padding-left: 20px; }
+  .project-detail-section li + li { margin-top: 12px; }
+  .project-detail-screenshots img { width: 100%; height: auto; max-height: 560px; object-fit: contain; object-position: top; background: var(--surface); border: 1px solid var(--line); }
+  .project-detail-screenshots button { margin-top: 16px; }
+}
+
+@media (min-width: 768px) {
+  .project-detail-section { grid-template-columns: minmax(160px, 1fr) minmax(0, 3fr); gap: 36px; padding-block: 36px; }
 }
 
 @media (max-width: 1099px) {

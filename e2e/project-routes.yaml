@@ -1,0 +1,97 @@
+url: ${PORTFOLIO_URL}
+name: All project detail routes
+env:
+  PORTFOLIO_URL: http://127.0.0.1:4187
+---
+- launchApp
+- tapOn:
+    css: "#site-language"
+- pressKey: Home
+- pressKey: Enter
+- openLink: ${PORTFOLIO_URL}/#project-marinetech
+- tapOn:
+    css: "#project-marinetech .project-actions a[href='/projects/marinetech']"
+- assertVisible:
+    css: "article[data-project='marinetech'] h1:focus"
+- assertVisible: Marine Tech Corporate Profile & Research Hub
+- tapOn:
+    css: ".project-back"
+- assertVisible:
+    css: "#project-marinetech:focus"
+- openLink: ${PORTFOLIO_URL}/#project-aws
+- tapOn:
+    css: "#project-aws h3 a[href='/projects/aws']"
+- assertVisible:
+    css: "article[data-project='aws'] h1:focus"
+- assertVisible: Automatic Weather Station Monitoring Dashboard
+- back
+- assertVisible:
+    css: "#project-aws"
+- openLink: ${PORTFOLIO_URL}/#project-biosfer
+- tapOn:
+    css: "#project-biosfer > a[href='/projects/biosfer']"
+- assertVisible:
+    css: "article[data-project='biosfer'] h1:focus"
+- assertVisible: Biosfer Saintek Company Website
+- openLink: ${PORTFOLIO_URL}/#project-rag
+- tapOn:
+    css: "#project-rag .project-actions a[href='/projects/rag']"
+- assertVisible:
+    css: "article[data-project='rag'] h1:focus"
+- assertVisible: Intelligent Academic Assistant
+- openLink: ${PORTFOLIO_URL}/#project-detect
+- tapOn:
+    css: "#project-detect .project-actions a[href='/projects/detect']"
+- assertVisible:
+    css: "article[data-project='detect'] h1:focus"
+- assertVisible: AI Object Detection App
+- openLink: ${PORTFOLIO_URL}/#project-panembangan
+- tapOn:
+    css: "#project-panembangan .project-actions a[href='/projects/panembangan']"
+- assertVisible:
+    css: "article[data-project='panembangan'] h1:focus"
+- assertVisible: Desa Wisata Panembangan Website
+- openLink: ${PORTFOLIO_URL}/#project-kesatria-lms
+- tapOn:
+    css: "#project-kesatria-lms .project-actions a[href='/projects/kesatria-lms']"
+- assertVisible:
+    css: "article[data-project='kesatria-lms'] h1:focus"
+- assertVisible: Kesatria LMS
+- openLink: ${PORTFOLIO_URL}/#project-task-management
+- tapOn:
+    css: "#project-task-management .project-actions a[href='/projects/task-management']"
+- assertVisible:
+    css: "article[data-project='task-management'] h1:focus"
+- assertVisible: Task Management
+- openLink: ${PORTFOLIO_URL}/#project-portfolio
+- tapOn:
+    css: "#project-portfolio .project-actions a[href='/projects/portfolio']"
+- assertVisible:
+    css: "article[data-project='portfolio'] h1:focus"
+- assertVisible: Personal Portfolio Website
+- openLink: ${PORTFOLIO_URL}/#project-mangrove
+- tapOn:
+    css: "#project-mangrove .project-actions a[href='/projects/mangrove']"
+- assertVisible:
+    css: "article[data-project='mangrove'] h1:focus"
+- assertVisible: Mangrove Density WebGIS
+- assertVisible: Screenshots are not available for this project yet.
+- openLink: ${PORTFOLIO_URL}/#project-webgis-3d
+- tapOn:
+    css: "#project-webgis-3d .project-actions a[href='/projects/webgis-3d']"
+- assertVisible:
+    css: "article[data-project='webgis-3d'] h1:focus"
+- assertVisible: 3D WebGIS and Flood Visualization
+- openLink: ${PORTFOLIO_URL}/#project-deskpulse
+- assertVisible: On Development
+- tapOn:
+    css: "#project-deskpulse .project-actions a[href='/projects/deskpulse']"
+- assertVisible:
+    css: "article[data-project='deskpulse'] h1:focus"
+- assertVisible: On Development
+- assertVisible: Progress and limitations
+- takeScreenshot: deskpulse-detail-english
+- openLink: ${PORTFOLIO_URL}/projects/deskpulse
+- assertVisible:
+    css: "article[data-project='deskpulse'] h1:focus"
+- assertVisible: On Development
