@@ -1,5 +1,4 @@
 {
-  "name": "murtaja-portofolio",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "devCommand": "npm run dev",
