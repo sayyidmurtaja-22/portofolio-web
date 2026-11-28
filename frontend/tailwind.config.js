@@ -4,13 +4,21 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: '#ffffff', surface: '#eceeef', border: '#d2d5d7', line: '#d2d5d7',
-        card: '#ffffff', accent: '#b83a24', ink: '#18191b',
-        muted: '#4f5358', caption: '#5e6369', faint: '#5e6369',
+        bg: '#e2e1e1',
+        surface: '#d7d6d6',
+        border: 'rgba(8, 9, 18, 0.16)',
+        line: 'rgba(8, 9, 18, 0.16)',
+        card: '#ffffff',
+        accent: '#2a4093',
+        cobalt: '#2a4093',
+        ink: '#080912',
+        muted: '#3f4350',
+        caption: '#525666',
+        faint: '#525666',
       },
       fontFamily: {
         sans: ['DM Sans', 'sans-serif'],
-        head: ['DM Sans', 'sans-serif'],
+        head: ['Syne', 'DM Sans', 'sans-serif'],
       },
     },
   },

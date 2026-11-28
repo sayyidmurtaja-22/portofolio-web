@@ -1,4 +1,4 @@
-url: ${PORTFOLIO_URL}/projects/deskpulse
+url: ${PORTFOLIO_URL}/projects/gaplab
 name: Project languages and navigation
 env:
   PORTFOLIO_URL: http://127.0.0.1:4187
@@ -9,6 +9,17 @@ env:
 - pressKey: Home
 - pressKey: Enter
 - assertVisible: On Development
+- assertVisible: Gaplab
+- assertVisible:
+    css: ".project-slider img[src='/projects/gaplab-hero.png']"
+- tapOn: Next screenshot
+- assertVisible:
+    css: ".project-slider img[src='/projects/gaplab-tracks.png']"
+- tapOn: Next screenshot
+- assertVisible:
+    css: ".project-slider img[src='/projects/gaplab-demo.png']"
+- assertNotVisible:
+    css: "dialog[open]"
 - tapOn:
     css: "#site-language"
 - pressKey: End
@@ -22,19 +33,21 @@ env:
 - assertVisible: Alur kerja
 - assertVisible: Teknologi beserta kegunaannya
 - assertVisible: Status dan dokumentasi
-- assertVisible: Chat menggunakan template berbasis kata kunci
-- takeScreenshot: deskpulse-detail-indonesian
-- openLink: ${PORTFOLIO_URL}/projects/deskpulse?reload
+- takeScreenshot: gaplab-detail-indonesian
+- openLink: ${PORTFOLIO_URL}/projects/gaplab?reload
 - assertVisible: Dalam Pengembangan
 - tapOn:
     css: ".project-back"
 - assertVisible:
-    css: "#project-deskpulse:focus"
+    css: "#project-gaplab:focus"
+- assertVisible:
+    css: ".project-featured + .project-development #project-gaplab"
+- takeScreenshot: gaplab-highlight
 - assertVisible: Dalam Pengembangan
 - assertVisible:
-    css: "#project-deskpulse .project-actions a[href='/projects/deskpulse']"
+    css: "#project-gaplab .project-actions a[href='/projects/gaplab']"
 - tapOn:
-    css: "#project-deskpulse .project-actions a[href='/projects/deskpulse']"
+    css: "#project-gaplab .project-actions a[href='/projects/gaplab']"
 - tapOn:
     css: ".wordmark"
 - assertVisible:
@@ -50,23 +63,26 @@ env:
     css: "#site-language"
 - pressKey: Home
 - pressKey: Enter
-- tapOn:
-    css: ".project-detail-screenshots button"
 - assertVisible:
-    css: "dialog[open]"
-- assertVisible: Biosfer home
-- tapOn: Next screenshot
-- assertVisible: Services and solutions
-- pressKey: Escape
+    css: ".project-slider img[alt='Biosfer home']"
 - assertNotVisible:
     css: "dialog[open]"
+- tapOn: Next screenshot
 - assertVisible:
-    css: ".project-detail-screenshots button:focus"
+    css: ".project-slider img[alt='Services and solutions']"
+- pressKey: ArrowLeft
+- assertVisible:
+    css: ".project-slider img[alt='Biosfer home']"
+- tapOn: Previous screenshot
+- assertVisible:
+    css: ".project-slider img[alt='Company history']"
+- assertNotVisible:
+    css: "dialog[open]"
 - takeScreenshot: biosfer-detail
 - tapOn:
     css: ".site-footer a[href='/#home']"
 - assertVisible: View my projects
-- openLink: ${PORTFOLIO_URL}/projects/deskpulse
+- openLink: ${PORTFOLIO_URL}/projects/gaplab
 - tapOn:
     css: "button[aria-controls='mobile-navigation']"
 - tapOn:

@@ -61,37 +61,12 @@ env:
     css: "article[data-project='kesatria-lms'] img"
 - assertNotVisible:
     css: ".project-detail-screenshots button"
-- openLink: ${PORTFOLIO_URL}/#project-task-management
+- openLink: ${PORTFOLIO_URL}/#project-gaplab
 - tapOn:
-    css: "#project-task-management .project-actions a[href='/projects/task-management']"
+    css: "#project-gaplab .project-actions a[href='/projects/gaplab']"
 - assertVisible:
-    css: "article[data-project='task-management'] h1:focus"
-- assertVisible: Task Management
-- openLink: ${PORTFOLIO_URL}/#project-portfolio
-- tapOn:
-    css: "#project-portfolio .project-actions a[href='/projects/portfolio']"
-- assertVisible:
-    css: "article[data-project='portfolio'] h1:focus"
-- assertVisible: Personal Portfolio Website
-- openLink: ${PORTFOLIO_URL}/#project-mangrove
-- tapOn:
-    css: "#project-mangrove .project-actions a[href='/projects/mangrove']"
-- assertVisible:
-    css: "article[data-project='mangrove'] h1:focus"
-- assertVisible: Mangrove Density WebGIS
-- assertVisible: Screenshots are not available for this project yet.
-- openLink: ${PORTFOLIO_URL}/#project-webgis-3d
-- tapOn:
-    css: "#project-webgis-3d .project-actions a[href='/projects/webgis-3d']"
-- assertVisible:
-    css: "article[data-project='webgis-3d'] h1:focus"
-- assertVisible: 3D WebGIS and Flood Visualization
-- openLink: ${PORTFOLIO_URL}/#project-deskpulse
-- assertVisible: On Development
-- tapOn:
-    css: "#project-deskpulse .project-actions a[href='/projects/deskpulse']"
-- assertVisible:
-    css: "article[data-project='deskpulse'] h1:focus"
+    css: "article[data-project='gaplab'] h1:focus"
+- assertVisible: Gaplab — Learn by Filling the Gaps
 - assertVisible: On Development
 - assertVisible: Project overview
 - assertVisible: Personal contribution
@@ -99,10 +74,9 @@ env:
 - assertVisible: Workflow
 - assertVisible: Technologies and their roles
 - assertVisible: Status and documentation
-- assertVisible: keyword-based templates
-- assertVisible: fixed example detections
-- takeScreenshot: deskpulse-detail-english
-- openLink: ${PORTFOLIO_URL}/projects/deskpulse
+- openLink: ${PORTFOLIO_URL}/#project-webgis-3d
+- tapOn:
+    css: "#project-webgis-3d .project-actions a[href='/projects/webgis-3d']"
 - assertVisible:
-    css: "article[data-project='deskpulse'] h1:focus"
-- assertVisible: On Development
+    css: "article[data-project='webgis-3d'] h1:focus"
+- assertVisible: 3D WebGIS and Flood Visualization

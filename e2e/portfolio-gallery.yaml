@@ -73,18 +73,6 @@ env:
 - assertNotVisible:
     css: "#project-kesatria-lms img, #project-kesatria-lms button"
 - tapOn:
-    css: "button[aria-label='View screenshots: Personal Portfolio']"
-- assertVisible:
-    css: "dialog[open]"
-- assertVisible: Previous portfolio design
-- tapOn: Next screenshot
-- assertVisible: Previous CV preview design
-- waitForAnimationToEnd
-- takeScreenshot: gallery-personal-portfolio
-- tapOn: Close screenshots
-- assertNotVisible:
-    css: "dialog[open]"
-- tapOn:
     css: "button[aria-label='View screenshots: 3D WebGIS']"
 - assertVisible:
     css: "dialog[open]"

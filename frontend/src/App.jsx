@@ -1,17 +1,19 @@
-import { useLanguage } from './LanguageContext';
 import React, { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
-import ProjectDetail from './components/ProjectDetail';
+import { useLanguage } from './LanguageContext';
+import SmoothScroll from './motion/SmoothScroll';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
-import Experience from './components/Experience';
+import BrushTransition from './components/BrushTransition';
 import Skills from './components/Skills';
 import AIWorkflow from './components/AIWorkflow';
 import Projects from './components/Projects';
+import Experience from './components/Experience';
 import Resume from './components/Resume';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import ProjectDetail from './components/ProjectDetail';
 
 function App() {
   const { t } = useLanguage();
@@ -32,24 +34,34 @@ function App() {
     });
     return () => cancelAnimationFrame(frame);
   }, [location]);
+
   return (
     <div className="min-h-screen bg-bg text-ink antialiased">
-      <a href="#main-content" className="skip-link">{t("Skip to content")}</a>
+      <SmoothScroll />
+      <a href="#main-content" className="skip-link">
+        {t('Skip to content')}
+      </a>
       <Navbar />
       <main id="main-content" tabIndex={-1}>
         <Routes>
-        <Route path="/" element={<>
-        <Hero />
-        <About />
-        <Resume />
-        <Contact />
-        <Projects />
-        <Skills />
-        <AIWorkflow />
-        <Experience />
-        </>} />
-        <Route path="/projects/:slug" element={<ProjectDetail key={location.pathname} />} />
-        <Route path="*" element={<ProjectDetail />} />
+          <Route
+            path="/"
+            element={
+              <>
+                <Hero />
+                <About />
+                <BrushTransition />
+                <Skills />
+                <AIWorkflow />
+                <Projects />
+                <Experience />
+                <Resume />
+                <Contact />
+              </>
+            }
+          />
+          <Route path="/projects/:slug" element={<ProjectDetail key={location.pathname} />} />
+          <Route path="*" element={<ProjectDetail />} />
         </Routes>
       </main>
       <Footer />

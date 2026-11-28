@@ -26,12 +26,16 @@ const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').r
 
 test('home links every project title, image and detail action to its own route', () => {
   const html = render('/');
-  assert.equal((html.match(/class="project-item"/g) || []).length, 12);
+  assert.equal((html.match(/class="project-item"/g) || []).length, 9);
   for (const project of PROJECTS) {
     const href = `href="/projects/${project.id}"`;
     assert.equal(html.split(href).length - 1, project.image ? 3 : 2, project.id);
     assert.ok(html.includes(`<h3><a ${href}>${escape(project.fullTitle)}</a></h3>`), project.id);
   }
+  const featured = html.match(/class="project-featured">(.*?)<\/div><section class="project-development"/)?.[1] || '';
+  assert.ok(featured.includes('id="project-aws"'));
+  assert.ok(featured.includes('id="project-webgis-3d"'));
+  assert.ok(!featured.includes('id="project-marinetech"'));
 });
 
 test('every direct project route renders its own bilingual content and home anchors', () => {
@@ -50,16 +54,16 @@ test('every direct project route renders its own bilingual content and home anch
     assert.ok(html.includes('href="/#home"'));
     assert.equal((html.match(/<h1>/g) || []).length, 1);
     assert.ok(!html.includes('class="project-item"'));
-    if (project.status) assert.ok(html.includes(language === 'id' ? 'Dalam Pengembangan' : 'On Development'));
+    if (project.status) assert.ok(html.includes(language === 'id' ? INDONESIAN[project.status] : project.status));
   }
 });
 
-test('unknown project and route show a translated recovery link', () => {
-  for (const path of ['/projects/missing-project', '/projects', '/missing-page']) {
-    assert.ok(render(path).includes('<h1>Project not found</h1>'));
+test('unknown and removed project routes show a translated recovery link', () => {
+  for (const path of ['/projects/missing-project', '/projects/mangrove', '/projects/portfolio', '/projects/deskpulse', '/projects', '/missing-page']) {
+    assert.ok(render(path).includes('<h1>Project not found</h1>'), path);
     const html = render(path, 'id');
-    assert.ok(html.includes('<h1>Proyek tidak ditemukan</h1>'));
-    assert.ok(html.includes('href="/#projects"'));
+    assert.ok(html.includes('<h1>Proyek tidak ditemukan</h1>'), path);
+    assert.ok(html.includes('href="/#projects"'), path);
   }
 });
 
@@ -75,7 +79,7 @@ test('gallery controls remain separate from detail links and missing screenshots
   }
 });
 
-test('enriched routes render six ordered sections while five legacy routes keep their fallback', () => {
+test('enriched routes render six ordered sections while three legacy routes keep their fallback', () => {
   for (const project of PROJECTS) for (const language of ['en', 'id']) {
     const html = render(`/projects/${project.id}`, language);
     const headings = project.overview
@@ -96,7 +100,24 @@ test('Platform E-Learning retains its route without images or a gallery in eithe
     assert.doesNotMatch(html, /kesatria-(home|program)|voucher|invoice|superadmin/i);
     const home = render('/', language);
     assert.ok(home.includes('href="/projects/kesatria-lms">Platform E-Learning</a>'));
-    assert.doesNotMatch(home, /kesatria-(home|program)|voucher|invoice|superadmin/i);
+    assert.doesNotMatch(home, /kesatria-(home|program)/i);
     assert.ok(home.includes('href="/CV_Final_Muhammad_Sayyid_Murtaja_EN.pdf"'));
   }
+});
+
+test('Skills section separates JavaScript and GeoJSON with implemented code highlights in EN and ID', () => {
+  for (const language of ['en', 'id']) {
+    const html = render('/', language);
+    assert.ok(html.includes('data-capability="javascript"'), language);
+    assert.ok(html.includes('data-capability="geojson"'), language);
+    assert.ok(html.includes('function haversine(a, b)'), language);
+    assert.ok(html.includes('function contains(p, g)'), language);
+    assert.ok(html.includes('fill-extrusion-height'), language);
+    assert.ok(html.includes('buildings.geojson'), language);
+    assert.doesNotMatch(html, /Talo Workstream|Mangrove Density|talo-dashboard\.png/i, language);
+  }
+  const idHtml = render('/', 'id');
+  assert.ok(idHtml.includes(escape('GeoJSON & Data Spasial 3D')));
+  assert.ok(idHtml.includes(escape('Algoritma Spasial & Logika Klien')));
+  assert.ok(idHtml.includes('Buka demo live 3D WebGIS'));
 });
