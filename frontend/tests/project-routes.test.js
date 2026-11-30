@@ -1,5 +1,6 @@
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
@@ -8,6 +9,7 @@ import { createServer } from 'vite';
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
 const { default: App } = await server.ssrLoadModule('/src/App.jsx');
 const { LanguageProvider } = await server.ssrLoadModule('/src/LanguageContext.jsx');
+const { CERTIFICATES } = await server.ssrLoadModule('/src/data/profile.js');
 const { PROJECTS } = await server.ssrLoadModule('/src/data/projects.js');
 const { INDONESIAN } = await server.ssrLoadModule('/src/data/translations.js');
 after(() => server.close());
@@ -120,4 +122,27 @@ test('Skills section separates JavaScript and GeoJSON with implemented code high
   assert.ok(idHtml.includes(escape('GeoJSON & Data Spasial 3D')));
   assert.ok(idHtml.includes(escape('Algoritma Spasial & Logika Klien')));
   assert.ok(idHtml.includes('Buka demo live 3D WebGIS'));
+});
+
+test('Certificates section includes Kesatria Backend Node.js & Express certificate with valid PDF files in EN and ID', () => {
+  assert.equal(CERTIFICATES.length, 10);
+  const cert = CERTIFICATES[0];
+  assert.equal(cert.id, 'kesatria-backend-node-express');
+  assert.equal(cert.category, 'Training');
+  assert.equal(cert.file, '/sertif/kesatria-backend-node-express.pdf');
+
+  for (const item of CERTIFICATES) {
+    assert.ok(existsSync(new URL(`../public${item.file}`, import.meta.url)), item.file);
+  }
+
+  const enHtml = render('/', 'en');
+  assert.ok(enHtml.includes('10 certificates from training and teaching assistance.'));
+  assert.ok(enHtml.includes(escape('Backend Development with Node.js & Express')));
+  assert.ok(enHtml.includes(escape('Certificate of Participation · Starter Class · No. KSA-KC-0010.')));
+  assert.ok(enHtml.includes('href="/sertif/kesatria-backend-node-express.pdf"'));
+
+  const idHtml = render('/', 'id');
+  assert.ok(idHtml.includes('10 sertifikat pelatihan dan asisten akademik.'));
+  assert.ok(idHtml.includes(escape('Backend Development dengan Node.js & Express')));
+  assert.ok(idHtml.includes(escape('Sertifikat Partisipasi · Starter Class · No. KSA-KC-0010.')));
 });

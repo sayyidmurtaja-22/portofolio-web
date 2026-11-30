@@ -71,6 +71,7 @@ export const ORGANISATIONAL = [
 ];
 
 export const CERTIFICATES = [
+  { id: 'kesatria-backend-node-express', category: 'Training', title: 'Backend Development with Node.js & Express', provider: 'Kesatria Academy / Wiratek Solusi Asia', date: '30 November 2026', detail: 'Certificate of Participation · Starter Class · No. KSA-KC-0010.', file: '/sertif/kesatria-backend-node-express.pdf' },
   { id: 'kesatria', category: 'Training', title: 'Javascript Mastery: From Zero to Fullstack Hero', provider: 'Kesatria Academy / Wiratek Solusi Asia', date: '14 February - 14 April 2026', detail: 'Passed the fullstack JavaScript course.', file: '/sertif/sertif.pdf' },
   { id: 'gim-advance-2', category: 'Training', title: 'Integrated 3D GIS & Digital Twin: Advance II', provider: 'GIM Learning Club / PT Geo Investama Mandiri', date: '11 July 2026', detail: 'Passed · GIM-048D0B0A. Name on certificate: Muhammad Sayyid M.', file: '/sertif/E-Sertifikat GIM Learning Club_Muhammad Sayyid M.pdf' },
   { id: 'gim-advance-1', category: 'Training', title: 'Integrated 3D GIS & Digital Twin: Advance I', provider: 'GIM Learning Club / PT Geo Investama Mandiri', date: '4 July 2026', detail: 'Passed · GIM-AB161037. Name on certificate: Muhammad Sayyid M.', file: '/sertif/gim-advance-i.pdf' },

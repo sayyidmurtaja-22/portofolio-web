@@ -383,6 +383,8 @@ export const INDONESIAN = {
   "Built a responsive website with WordPress and Elementor. Adjusted page layouts and set up plugins for security, performance, and basic SEO.": "Membuat website responsif dengan WordPress dan Elementor. Menyesuaikan layout serta mengatur plugin keamanan, performa, dan SEO dasar.",
   "Built a website for destinations and tour packages, with interactive maps, WhatsApp links, and inquiry forms.": "Membuat website destinasi dan paket wisata dengan peta interaktif, tautan WhatsApp, dan formulir pertanyaan.",
   "14 February - 14 April 2026": "14 Februari - 14 April 2026",
+  "Backend Development with Node.js & Express": "Backend Development dengan Node.js & Express",
+  "Certificate of Participation · Starter Class · No. KSA-KC-0010.": "Sertifikat Partisipasi · Starter Class · No. KSA-KC-0010.",
   "Passed the fullstack JavaScript course.": "Lulus pelatihan fullstack JavaScript.",
   "11 July 2026": "11 Juli 2026",
   "4 July 2026": "4 Juli 2026",
