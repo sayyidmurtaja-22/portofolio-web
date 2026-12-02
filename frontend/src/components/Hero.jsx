@@ -71,7 +71,7 @@ export default function Hero() {
         <h1 className="hero-wordmark">
           SAYYID <span className="hero-wordmark__bracket">[MR]</span>
           <span className="sr-only">
-            {' '}— Muhammad Sayyid Murtaja, {t('Fullstack Development & QA')}
+            {' '}— Muhammad Sayyid Murtaja, {t('Fullstack Engineer')}
           </span>
         </h1>
       </div>
@@ -81,7 +81,7 @@ export default function Hero() {
           <div className="hero-portrait-aura" aria-hidden="true" />
           <img
             src="/sayyid_murtaja-removebg-preview.png"
-            alt={t('Portrait of Muhammad Sayyid Murtaja, Fullstack Developer and Manual QA')}
+            alt={t('Portrait of Muhammad Sayyid Murtaja, Fullstack Engineer')}
             className="hero-portrait-img"
             width="408"
             height="612"
@@ -93,7 +93,7 @@ export default function Hero() {
       <div className="hero-bottom-bar" data-hero-reveal>
         <div className="action-row">
           <span className="hero-role-pill">
-            <span>{t('Fullstack Engineer & QA Automation')}</span>
+            <span>{t('Fullstack Engineer')}</span>
           </span>
           <PillButton as="a" href="#projects" variant="dark">
             {t('View my projects')}

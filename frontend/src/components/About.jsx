@@ -59,7 +59,7 @@ export default function About() {
             </div>
             <div className="about-fact-item">
               <dt>{t('Focus')}</dt>
-              <dd>{t('Fullstack Engineer & QA Automation')}</dd>
+              <dd>{t('Fullstack Engineer')}</dd>
             </div>
             <div className="about-fact-item">
               <dt>{t('Education')}</dt>

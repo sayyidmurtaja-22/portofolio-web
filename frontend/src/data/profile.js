@@ -64,7 +64,7 @@ export const ORGANISATIONAL = [
     period: 'March 2023 - December 2023',
     role: 'Staff of the Ministry of Student Resource Development (PSDM) · Purwokerto',
     points: [
-      'Planned and executed orientation and onboarding programs (PKKMB 2023 & 2024) for incoming faculty students, coordinating scheduling, speaker sessions, and cross-divisional logistics.',
+      'Planned and executed orientation and onboarding programs (PKKMB 2023) for incoming faculty students, coordinating scheduling, speaker sessions, and cross-divisional logistics.',
       "Led the 'Upgrading Internal BEM FPIK Unsoed' capacity-building initiative to strengthen member competencies in team collaboration, leadership, and operational execution.",
     ],
   },

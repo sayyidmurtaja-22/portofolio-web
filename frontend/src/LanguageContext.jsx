@@ -14,9 +14,7 @@ export function LanguageProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.lang = language;
-    document.title = language === 'id'
-      ? 'Muhammad Sayyid Murtaja | Pengembang Web & Manual QA'
-      : 'Muhammad Sayyid Murtaja | Fullstack Developer & Manual QA';
+    document.title = 'Muhammad Sayyid Murtaja | Fullstack Engineer';
     try {
       localStorage.setItem('portfolio-language', language);
     } catch {

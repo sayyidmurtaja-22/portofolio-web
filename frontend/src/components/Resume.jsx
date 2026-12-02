@@ -8,13 +8,13 @@ const CVS = {
     label: 'English',
     file: '/CV_Final_Muhammad_Sayyid_Murtaja_EN.pdf',
     pages: 1,
-    meta: 'PDF · 1 page · Updated 27 November 2026',
+    meta: 'PDF · 1 page · Updated 2 December 2026',
   },
   ID: {
     label: 'Bahasa Indonesia',
     file: '/CV_Final_Muhammad_Sayyid_Murtaja_ID.pdf',
     pages: 1,
-    meta: 'PDF · 1 page · Updated 27 November 2026',
+    meta: 'PDF · 1 page · Updated 2 December 2026',
   },
 };
 

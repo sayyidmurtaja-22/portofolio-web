@@ -56,11 +56,11 @@ const GEOJSON_CODE_SNIPPET = `// Polygon feature from buildings.geojson (972 OSM
 const SKILL_GROUPS = [
   { label: 'Programming', items: 'TypeScript, JavaScript, Python, PHP, Dart, HTML, CSS' },
   { label: 'Frontend', items: 'React, Next.js, Astro, Tailwind CSS, Handlebars' },
-  { label: 'Backend & Data', items: 'NestJS, Hono, Bun, Flask, Zod, Better Auth, Drizzle ORM, Prisma ORM, PostgreSQL, MySQL, SQLite, REST APIs' },
+  { label: 'Backend & Data', items: 'Node.js, Express, NestJS, Hono, Bun, Flask, Zod, Better Auth, Drizzle ORM, Prisma ORM, TypeORM, PostgreSQL, MySQL, SQLite, REST APIs' },
   { label: 'Testing', items: 'Playwright (E2E automation), SIT/UAT scenario design, manual functional testing, edge-case test data, defect tracking' },
   { label: 'Geospatial', items: 'MapLibre GL JS, GeoJSON, WGS84, 3D WebGIS' },
   { label: 'AI & Mobile', items: 'RAG, LlamaIndex, Groq, HuggingFace embeddings, Flutter, TensorFlow Lite' },
-  { label: 'Tools', items: 'Git, GitHub, Postman, Cloudflare Workers, cPanel, Figma, Visual Studio Code' },
+  { label: 'Tools', items: 'Git, GitHub, GitHub Actions (CI/CD), Docker, Postman, Cloudflare Workers, cPanel, Figma, Visual Studio Code' },
 ];
 
 export default function Skills() {
