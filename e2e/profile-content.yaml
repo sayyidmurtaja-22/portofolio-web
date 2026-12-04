@@ -70,7 +70,10 @@ env:
 - assertVisible: Marine Remote Sensing laboratory teaching assistant for Classes A, B, and C.
 - openLink: ${PORTFOLIO_URL}/#certificates
 - waitForAnimationToEnd
-- assertVisible: 10 certificates from training and teaching assistance. You can open each original document below.
+- assertVisible: 11 certificates from training and teaching assistance. You can open each original document below.
+- assertVisible: Spec-Driven Development with Kiro
+- assertVisible:
+    css: "#certificates a[href='https://www.dicoding.com/certificates/2VX3V549QPYQ']"
 - assertNotVisible: Pemilihan Duta FPIK Unsoed 2024
 - assertNotVisible: School Of Leadership Organization
 - assertNotVisible: Diesnatalis FPIK

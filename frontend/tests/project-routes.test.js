@@ -124,25 +124,41 @@ test('Skills section separates JavaScript and GeoJSON with implemented code high
   assert.ok(idHtml.includes('Buka demo live 3D WebGIS'));
 });
 
-test('Certificates section includes Kesatria Backend Node.js & Express certificate with valid PDF files in EN and ID', () => {
-  assert.equal(CERTIFICATES.length, 10);
-  const cert = CERTIFICATES[0];
-  assert.equal(cert.id, 'kesatria-backend-node-express');
-  assert.equal(cert.category, 'Training');
-  assert.equal(cert.file, '/sertif/kesatria-backend-node-express.pdf');
+test('Certificates section includes Dicoding SDD with Kiro and Kesatria Backend certificates with valid PDF files in EN and ID', () => {
+  assert.equal(CERTIFICATES.length, 11);
+  const dicoding = CERTIFICATES[0];
+  assert.equal(dicoding.id, 'dicoding-sdd-kiro');
+  assert.equal(dicoding.category, 'Training');
+  assert.equal(dicoding.file, '/sertif/dicoding-spec-driven-development-kiro.pdf');
+  assert.equal(dicoding.verifyUrl, 'https://www.dicoding.com/certificates/2VX3V549QPYQ');
+
+  const kesatria = CERTIFICATES[1];
+  assert.equal(kesatria.id, 'kesatria-backend-node-express');
+  assert.equal(kesatria.category, 'Training');
+  assert.equal(kesatria.file, '/sertif/kesatria-backend-node-express.pdf');
 
   for (const item of CERTIFICATES) {
     assert.ok(existsSync(new URL(`../public${item.file}`, import.meta.url)), item.file);
   }
 
   const enHtml = render('/', 'en');
-  assert.ok(enHtml.includes('10 certificates from training and teaching assistance.'));
+  assert.ok(enHtml.includes('11 certificates from training and teaching assistance.'));
+  assert.ok(enHtml.includes(escape('Spec-Driven Development with Kiro')));
+  assert.ok(enHtml.includes(escape('Dicoding Indonesia · AWS · 4 December 2026')));
+  assert.ok(enHtml.includes(escape('Certificate of Competency Completion · 10 hours · ID: 2VX3V549QPYQ · Valid until 4 December 2029.')));
+  assert.ok(enHtml.includes('href="/sertif/dicoding-spec-driven-development-kiro.pdf"'));
+  assert.ok(enHtml.includes('href="https://www.dicoding.com/certificates/2VX3V549QPYQ"'));
+  assert.ok(enHtml.includes('>Verify certificate</a>'));
   assert.ok(enHtml.includes(escape('Backend Development with Node.js & Express')));
   assert.ok(enHtml.includes(escape('Certificate of Participation · Starter Class · No. KSA-KC-0010.')));
   assert.ok(enHtml.includes('href="/sertif/kesatria-backend-node-express.pdf"'));
 
   const idHtml = render('/', 'id');
-  assert.ok(idHtml.includes('10 sertifikat pelatihan dan asisten akademik.'));
+  assert.ok(idHtml.includes('11 sertifikat pelatihan dan asisten akademik.'));
+  assert.ok(idHtml.includes(escape('Spec-Driven Development dengan Kiro')));
+  assert.ok(idHtml.includes(escape('Dicoding Indonesia · AWS · 4 Desember 2026')));
+  assert.ok(idHtml.includes(escape('Sertifikat Kompetensi Kelulusan · 10 jam · ID: 2VX3V549QPYQ · Berlaku hingga 4 Desember 2029.')));
+  assert.ok(idHtml.includes('>Verifikasi sertifikat</a>'));
   assert.ok(idHtml.includes(escape('Backend Development dengan Node.js & Express')));
   assert.ok(idHtml.includes(escape('Sertifikat Partisipasi · Starter Class · No. KSA-KC-0010.')));
 });

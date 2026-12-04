@@ -71,6 +71,7 @@ export const ORGANISATIONAL = [
 ];
 
 export const CERTIFICATES = [
+  { id: 'dicoding-sdd-kiro', category: 'Training', title: 'Spec-Driven Development with Kiro', provider: 'Dicoding Indonesia · AWS', date: '4 December 2026', detail: 'Certificate of Competency Completion · 10 hours · ID: 2VX3V549QPYQ · Valid until 4 December 2029.', file: '/sertif/dicoding-spec-driven-development-kiro.pdf', verifyUrl: 'https://www.dicoding.com/certificates/2VX3V549QPYQ' },
   { id: 'kesatria-backend-node-express', category: 'Training', title: 'Backend Development with Node.js & Express', provider: 'Kesatria Academy / Wiratek Solusi Asia', date: '30 November 2026', detail: 'Certificate of Participation · Starter Class · No. KSA-KC-0010.', file: '/sertif/kesatria-backend-node-express.pdf' },
   { id: 'kesatria', category: 'Training', title: 'Javascript Mastery: From Zero to Fullstack Hero', provider: 'Kesatria Academy / Wiratek Solusi Asia', date: '14 February - 14 April 2026', detail: 'Passed the fullstack JavaScript course.', file: '/sertif/sertif.pdf' },
   { id: 'gim-advance-2', category: 'Training', title: 'Integrated 3D GIS & Digital Twin: Advance II', provider: 'GIM Learning Club / PT Geo Investama Mandiri', date: '11 July 2026', detail: 'Passed · GIM-048D0B0A. Name on certificate: Muhammad Sayyid M.', file: '/sertif/E-Sertifikat GIM Learning Club_Muhammad Sayyid M.pdf' },

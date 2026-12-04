@@ -1553,6 +1553,14 @@
     color: var(--cobalt);
   }
 
+  .certificate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px 20px;
+  }
+
   /* Resume / CV Section */
   .resume-section {
     background: var(--surface);
@@ -2088,6 +2096,10 @@
   .certificate-row {
     grid-template-columns: 1fr;
     gap: 10px;
+  }
+
+  .certificate-actions {
+    justify-content: flex-start;
   }
 
   .skill-matrix__row {

@@ -127,15 +127,28 @@ export default function Experience() {
                     </p>
                     <p>{t(certificate.detail)}</p>
                   </div>
-                  <a
-                    href={certificate.file}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={t('Open certificate') + ': ' + t(certificate.title)}
-                    className="text-link"
-                  >
-                    {t('Open certificate')}
-                  </a>
+                  <div className="certificate-actions">
+                    <a
+                      href={certificate.file}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={t('Open certificate') + ': ' + t(certificate.title)}
+                      className="text-link"
+                    >
+                      {t('Open certificate')}
+                    </a>
+                    {certificate.verifyUrl && (
+                      <a
+                        href={certificate.verifyUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={t('Verify certificate') + ': ' + t(certificate.title)}
+                        className="text-link"
+                      >
+                        {t('Verify certificate')}
+                      </a>
+                    )}
+                  </div>
                 </article>
               ))}
             </div>
